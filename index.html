@@ -1,0 +1,1263 @@
+font<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqualux Coffee — Hangatnya Kopi Lokal Setiap Hari</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Warna & Font Kustom Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            'cream-dark': '#F2EAE0',
+            coffee: '#3E2723',
+            'coffee-light': '#5D4037',
+            caramel: '#D97706',
+            'caramel-dark': '#B45309',
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(62, 39, 35, 0.08)',
+            'card': '0 15px 35px -12px rgba(62, 39, 35, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- GSAP (GreenSock Animation Platform) & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* Pengaturan dasar */
+    body {
+      background-color: #FAF6F0;
+      color: #3E2723;
+      overflow-x: hidden;
+    }
+
+    /* Gaya Maskot Kursor Interaktif */
+    #mascot-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none; /* Penting agar tidak menghalangi klik elemen di bawahnya */
+      z-index: 9999;
+      will-change: transform;
+      opacity: 0; /* Muncul saat mouse mulai bergerak */
+      transition: opacity 0.3s ease;
+    }
+
+    /* Sembunyikan maskot kursor pada perangkat layar sentuh / mobile */
+    @media (hover: none), (max-width: 768px) {
+      #mascot-follower,
+      #mascot-toggle-wrapper {
+        display: none !important;
+      }
+    }
+
+    /* Animasi mengambang halus untuk ilustrasi kopi di Hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Pola titik halus untuk latar belakang hero */
+    .bg-dots {
+      background-image: radial-gradient(#D97706 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-caramel selection:text-white">
+
+  <!-- ======================================================================= -->
+  <!-- MASKOT INTERAKTIF MENGIKUTI KURSOR (GSAP)                               -->
+  <!-- ======================================================================= -->
+  <div id="mascot-follower" aria-hidden="true">
+    <div class="relative flex items-center">
+      <!-- Karakter SVG Kustom: Si Biji & Gelas Kopi Tersenyum -->
+      <div id="mascot-body" class="w-14 h-14 drop-shadow-md origin-bottom">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <!-- Uap Kopi Hangat -->
+          <path d="M38 16C38 12 42 10 42 6" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M50 14C50 10 54 8 54 4" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M62 16C62 12 66 10 66 6" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+          
+          <!-- Badan Gelas Kopi -->
+          <path d="M24 34H76L69 86C68.5 89.5 65.5 92 62 92H38C34.5 92 31.5 89.5 31 86L24 34Z" fill="#FFFDF9" stroke="#3E2723" stroke-width="4" stroke-linejoin="round"/>
+          
+          <!-- Sleeve / Pelindung Panas Warna Karamel -->
+          <path d="M26.2 50H73.8L71.2 70H28.8L26.2 50Z" fill="#D97706" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
+          
+          <!-- Tutup Gelas -->
+          <rect x="20" y="25" width="60" height="9" rx="4.5" fill="#3E2723"/>
+          <path d="M27 25L31 19H69L73 25H27Z" fill="#5D4037" stroke="#3E2723" stroke-width="3" stroke-linejoin="round"/>
+
+          <!-- Wajah Lucu di Sleeve -->
+          <!-- Mata Kiri & Kanan -->
+          <circle cx="42" cy="59" r="3" fill="#3E2723"/>
+          <circle cx="58" cy="59" r="3" fill="#3E2723"/>
+          <!-- Kilau Mata -->
+          <circle cx="43" cy="58" r="1" fill="#FFFFFF"/>
+          <circle cx="59" cy="58" r="1" fill="#FFFFFF"/>
+          <!-- Pipi Merona -->
+          <ellipse cx="36" cy="63" rx="3.5" ry="2" fill="#FCA5A5" opacity="0.85"/>
+          <ellipse cx="64" cy="63" rx="3.5" ry="2" fill="#FCA5A5" opacity="0.85"/>
+          <!-- Senyum Manis -->
+          <path d="M46 62C47.5 64.5 52.5 64.5 54 62" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Speech Bubble Dinamis (Muncul saat hover ke kartu/tombol) -->
+      <div id="mascot-bubble" class="ml-1 px-3 py-1.5 bg-coffee text-cream text-xs font-bold rounded-2xl rounded-bl-none shadow-lg whitespace-nowrap opacity-0 scale-75 origin-bottom-left pointer-events-none">
+        Halo Tetangga! 👋
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- NAVBAR MINIMALIS                                                        -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-coffee/10 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo UMKM -->
+      <a href="#" class="flex items-center gap-3 group" data-mascot-msg="Selamat datang! ☕">
+        <div class="w-10 h-10 rounded-2xl bg-coffee text-cream flex items-center justify-center shadow-sm group-hover:bg-caramel transition-colors">
+          <!-- Ikon Biji Kopi SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="6" y1="2" x2="6" y2="4" stroke-linecap="round"/>
+            <line x1="10" y1="2" x2="10" y2="4" stroke-linecap="round"/>
+            <line x1="14" y1="2" x2="14" y2="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-coffee block leading-none">Aqualux Coffee</span>
+          <span class="text-[11px] font-medium text-coffee-light tracking-wider uppercase">Seduhan Tetangga</span>
+        </div>
+      </a>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-coffee-light">
+        <a href="#menu" class="hover:text-caramel transition-colors" data-mascot-msg="Lihat menu enak! 👀">Menu</a>
+        <a href="#cerita-kami" class="hover:text-caramel transition-colors" data-mascot-msg="Kisah kedai kami 📖">Cerita Kami</a>
+        <a href="#testimoni" class="hover:text-caramel transition-colors" data-mascot-msg="Kata tetangga 💬">Testimoni</a>
+        <a href="#lokasi" class="hover:text-caramel transition-colors" data-mascot-msg="Mampir yuk! 📍">Lokasi</a>
+      </nav>
+
+      <!-- Kanan: Toggle Maskot (Desktop) + Tombol CTA -->
+      <div class="flex items-center gap-3">
+        <!-- Toggle Maskot Kursor -->
+        <div id="mascot-toggle-wrapper" class="hidden md:flex items-center">
+          <button
+            id="toggle-mascot-btn"
+            type="button"
+            title="Nyalakan atau matikan maskot kursor"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-cream-dark text-coffee hover:bg-coffee/10 transition-colors border border-coffee/10"
+          >
+            <span id="mascot-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="mascot-status-text">Maskot: Aktif</span>
+          </button>
+        </div>
+
+        <!-- Tombol Pesan Sekarang -->
+        <a
+          href="#menu"
+          data-mascot-msg="Pesan sekarang yuk! 🛵"
+          class="px-5 py-2.5 rounded-full bg-coffee text-cream text-sm font-bold hover:bg-caramel transition-all shadow-sm active:scale-95"
+        >
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- HERO SECTION                                                            -->
+  <!-- ======================================================================= -->
+  <section class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <!-- Aksen Dekoratif Latar -->
+    <div class="absolute top-10 right-0 w-72 h-72 bg-dots opacity-20 pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-caramel/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Kolom Teks Hero -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-caramel/15 text-caramel-dark text-xs sm:text-sm font-bold">
+            <span>🇮🇩</span>
+            <span>100% Biji Kopi Nusantara & Gula Aren Asli</span>
+          </div>
+
+          <h1 class="hero-stagger text-4xl sm:text-5xl lg:text-6xl font-extrabold text-coffee leading-[1.15] tracking-tight">
+            Teman Setia di Setiap <span class="text-caramel underline decoration-caramel/30 decoration-4 underline-offset-4">Sudut Harimu.</span>
+          </h1>
+
+          <p class="hero-stagger text-base sm:text-lg text-coffee-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Racikan es kopi susu gula aren yang pas di lidah dan ramah di kantong. Diseduh hangat dengan sepenuh hati untuk menemani obrolan santai maupun kerja kerasmu hari ini.
+          </p>
+
+          <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#menu"
+              data-mascot-msg="Cobain Es Kopi Tetangga! 😋"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-caramel text-white font-bold text-base hover:bg-caramel-dark transition-all shadow-lg shadow-caramel/25 flex items-center justify-center gap-2 active:scale-95"
+            >
+              <span>Lihat Menu Favorit</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href="#lokasi"
+              data-mascot-msg="Cek alamat kedai 📍"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-coffee font-bold text-base border-2 border-coffee/15 hover:border-coffee transition-all flex items-center justify-center gap-2 active:scale-95"
+            >
+              <span>Mampir ke Kedai</span>
+            </a>
+          </div>
+
+          <!-- Statistik Singkat UMKM -->
+          <div class="hero-stagger pt-6 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 border-t border-coffee/10">
+            <div>
+              <p class="text-2xl font-extrabold text-coffee">50rb+</p>
+              <p class="text-xs text-coffee-light font-medium">Gelas Terjual</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-coffee">4.9 ★</p>
+              <p class="text-xs text-coffee-light font-medium">Rating Tetangga</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-coffee">100%</p>
+              <p class="text-xs text-coffee-light font-medium">Petani Lokal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Visual / Ilustrasi Kopi Unggulan -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="hero-visual relative w-full max-w-md">
+            <!-- Kartu Visual Utama -->
+            <div class="relative rounded-3xl bg-gradient-to-br from-cream-dark to-amber-100/80 p-6 sm:p-8 border border-coffee/10 shadow-card">
+              <!-- Badge Floating -->
+              <div class="absolute -top-4 -right-3 sm:-right-5 bg-coffee text-cream px-4 py-2 rounded-2xl shadow-lg transform rotate-3 z-10">
+                <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Paling Laris</p>
+                <p class="text-sm font-extrabold">Es Kopi Susu Tetangga</p>
+              </div>
+
+              <!-- Ilustrasi SVG Es Kopi Susu Aren Estetik -->
+              <div class="animate-float py-4 flex justify-center">
+                <svg viewBox="0 0 260 280" class="w-60 h-64 sm:w-64 sm:h-72 drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Bayangan Bawah Gelas -->
+                  <ellipse cx="130" cy="258" rx="68" ry="12" fill="#3E2723" fill-opacity="0.15"/>
+                  
+                  <!-- Sedotan Ramah Lingkungan -->
+                  <path d="M148 90L178 18" stroke="#3E2723" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M148 90L178 18" stroke="#D97706" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+
+                  <!-- Gelas Plastik Bening -->
+                  <path d="M68 82H192L176 242C175 249 169 254 162 254H98C91 254 85 249 84 242L68 82Z" fill="#FFFFFF" fill-opacity="0.7" stroke="#3E2723" stroke-width="4.5" stroke-linejoin="round"/>
+                  
+                  <!-- Lapisan Susu Creamy -->
+                  <path d="M74 126H186L176 238C175.3 244 170 249 164 249H96C90 249 84.7 244 84 238L74 126Z" fill="#F5E6D3"/>
+                  
+                  <!-- Lelehan Gula Aren di Dinding Gelas -->
+                  <path d="M80 185C92 185 95 215 106 215C117 215 120 192 132 192C144 192 148 222 158 222C168 222 172 198 178 198L175 240C174.5 245 170 249 164 249H96C90 249 85.5 245 85 240L80 185Z" fill="#9A3412" fill-opacity="0.85"/>
+
+                  <!-- Lapisan Espresso di Atas -->
+                  <path d="M71 102H189L186 134C170 142 150 130 130 136C110 142 90 132 74 138L71 102Z" fill="#4E342E"/>
+
+                  <!-- Es Batu Mengapung -->
+                  <rect x="92" y="96" width="26" height="24" rx="6" transform="rotate(-12 92 96)" fill="#FFFFFF" fill-opacity="0.75" stroke="#3E2723" stroke-width="2.5"/>
+                  <rect x="135" y="92" width="28" height="25" rx="6" transform="rotate(14 135 92)" fill="#FFFFFF" fill-opacity="0.75" stroke="#3E2723" stroke-width="2.5"/>
+                  <rect x="114" y="112" width="24" height="22" rx="5" transform="rotate(5 114 112)" fill="#FFFFFF" fill-opacity="0.6" stroke="#3E2723" stroke-width="2"/>
+
+                  <!-- Tutup Dome Lid -->
+                  <path d="M64 82C64 54 93 38 130 38C167 38 196 54 196 82H64Z" fill="#FFFFFF" fill-opacity="0.55" stroke="#3E2723" stroke-width="4.5" stroke-linejoin="round"/>
+                  <rect x="60" y="78" width="140" height="10" rx="5" fill="#3E2723"/>
+
+                  <!-- Stiker Logo Bulat di Tengah Gelas -->
+                  <circle cx="130" cy="175" r="24" fill="#FAF6F0" stroke="#3E2723" stroke-width="3"/>
+                  <path d="M122 175C122 170 126 167 130 167C134 167 138 170 138 175C138 180 134 183 130 183C126 183 122 180 122 175Z" fill="#D97706"/>
+                  <path d="M126 169C131 172 131 178 126 181" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <!-- Info Singkat Bawah Kartu -->
+              <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 flex items-center justify-between border border-coffee/10">
+                <div>
+                  <p class="text-xs text-coffee-light font-medium">Harga Bersahabat</p>
+                  <p class="text-lg font-extrabold text-coffee">Rp 18.000 <span class="text-xs font-normal text-coffee-light">/ cup</span></p>
+                </div>
+                <button
+                  onclick="openOrderModal('Es Kopi Susu Tetangga', 18000)"
+                  data-mascot-msg="Langsung bungkus! 🛍️"
+                  class="px-4 py-2.5 rounded-xl bg-coffee text-cream text-xs font-bold hover:bg-caramel transition-colors"
+                >
+                  Pesan Cepat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- VALUE PROPOSITION (3 KEUNGGULAN UTAMA)                                  -->
+  <!-- ======================================================================= -->
+  <section class="py-16 bg-cream-dark/70 border-y border-coffee/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-caramel">Kenapa Aqualux Coffee?</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-coffee">Kualitas Kedai Spesialti, Harga Tetangga Sendiri</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Keunggulan 1 -->
+        <div
+          class="reveal-card bg-white rounded-3xl p-7 border border-coffee/10 shadow-soft hover:-translate-y-1 transition-all duration-300"
+          data-mascot-msg="Biji kopi pilihan! 🌱"
+        >
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-caramel-dark flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-coffee mb-2">Biji Kopi Petani Lokal</h3>
+          <p class="text-sm text-coffee-light leading-relaxed">
+            Kami bermitra langsung dengan petani kopi di Jawa Barat dan Toraja untuk memastikan biji kopi dipetik merah dan disangrai sempurna setiap minggunya.
+          </p>
+        </div>
+
+        <!-- Keunggulan 2 -->
+        <div
+          class="reveal-card bg-white rounded-3xl p-7 border border-coffee/10 shadow-soft hover:-translate-y-1 transition-all duration-300"
+          data-mascot-msg="Manis alami gula aren! 🍯"
+        >
+          <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-coffee mb-2">Gula Aren Organik Asli</h3>
+          <p class="text-sm text-coffee-light leading-relaxed">
+            Tanpa pemanis buatan atau sirup perisa. Kami memasak sendiri gula aren murni dari perajin lokal untuk menghasilkan aroma karamel yang legit dan harum.
+          </p>
+        </div>
+
+        <!-- Keunggulan 3 -->
+        <div
+          class="reveal-card bg-white rounded-3xl p-7 border border-coffee/10 shadow-soft hover:-translate-y-1 transition-all duration-300"
+          data-mascot-msg="Selalu fresh diseduh! ⚡"
+        >
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-coffee mb-2">Diseduh Fresh Setiap Hari</h3>
+          <p class="text-sm text-coffee-light leading-relaxed">
+            Setiap pesanan diracik langsung saat kamu memesan menggunakan susu segar berkualitas agar rasa creamy dan body kopinya tetap konsisten.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- KATALOG MENU UNGGULAN                                                   -->
+  <!-- ======================================================================= -->
+  <section id="menu" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-caramel">Menu Andalan Kami</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-coffee">Pilihan Favorit Tetangga</h2>
+          <p class="mt-2 text-sm sm:text-base text-coffee-light max-w-xl">
+            Pilih minuman dan camilan pendamping favoritmu. Klik tombol pesan untuk langsung terhubung ke WhatsApp kedai kami.
+          </p>
+        </div>
+
+        <!-- Filter Kategori Sederhana -->
+        <div class="flex flex-wrap gap-2" id="menu-filters">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-coffee text-cream transition-all"
+          >
+            Semua Menu
+          </button>
+          <button
+            type="button"
+            data-filter="kopi"
+            class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-cream-dark text-coffee hover:bg-coffee/10 transition-all"
+          >
+            Kopi Susu
+          </button>
+          <button
+            type="button"
+            data-filter="non-kopi"
+            class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-cream-dark text-coffee hover:bg-coffee/10 transition-all"
+          >
+            Non-Kopi & Teman Ngopi
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Produk -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="menu-grid">
+        
+        <!-- Produk 1: Es Kopi Susu Tetangga -->
+        <article
+          data-category="kopi"
+          data-mascot-msg="Best Seller nomor 1! 🏆"
+          class="menu-card reveal-card group bg-white rounded-3xl border border-coffee/10 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <!-- Visual Produk -->
+            <div class="relative h-52 bg-gradient-to-b from-amber-100/80 to-cream-dark flex items-center justify-center p-6 overflow-hidden">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-caramel text-white text-[11px] font-extrabold shadow-sm">
+                ★ Best Seller
+              </span>
+              <!-- Ilustrasi SVG Gelas Kopi Susu -->
+              <svg class="w-32 h-32 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 120 120" fill="none">
+                <path d="M36 32H84L77 104C76.5 107 74 109 71 109H49C46 109 43.5 107 43 104L36 32Z" fill="#F5E6D3" stroke="#3E2723" stroke-width="3.5"/>
+                <path d="M38 48H82L77 104H43L38 48Z" fill="#D97706" fill-opacity="0.35"/>
+                <path d="M41 82C48 82 50 94 58 94C66 94 69 80 78 80L77 104H43L41 82Z" fill="#9A3412"/>
+                <path d="M37 32H83L81 50C70 55 55 47 39 52L37 32Z" fill="#4E342E"/>
+                <rect x="32" y="26" width="56" height="7" rx="3.5" fill="#3E2723"/>
+                <path d="M68 26L78 8" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Detail Produk -->
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-caramel">Kopi Susu</span>
+                <span class="text-xs font-semibold text-coffee-light">250 ml</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-coffee group-hover:text-caramel transition-colors">
+                Es Kopi Susu Tetangga
+              </h3>
+              <p class="mt-2 text-xs text-coffee-light leading-relaxed">
+                Perpaduan pas espresso house blend, susu segar creamy, dan gula aren organik pilihan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Harga & Tombol WA -->
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-coffee/5">
+            <div>
+              <span class="text-[11px] text-coffee-light block">Harga</span>
+              <span class="text-base font-extrabold text-coffee">Rp 18.000</span>
+            </div>
+            <button
+              type="button"
+              onclick="openOrderModal('Es Kopi Susu Tetangga', 18000)"
+              data-mascot-msg="Klik buat pesan! 💬"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+            >
+              <span>Pesan via WA</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 2: Kopi Aren Pandan -->
+        <article
+          data-category="kopi"
+          data-mascot-msg="Wangi pandannya juara! 🌿"
+          class="menu-card reveal-card group bg-white rounded-3xl border border-coffee/10 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <div class="relative h-52 bg-gradient-to-b from-emerald-100/70 to-cream-dark flex items-center justify-center p-6 overflow-hidden">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm">
+                Favorit Sore
+              </span>
+              <!-- Ilustrasi SVG Kopi Pandan -->
+              <svg class="w-32 h-32 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 120 120" fill="none">
+                <path d="M36 32H84L77 104C76.5 107 74 109 71 109H49C46 109 43.5 107 43 104L36 32Z" fill="#ECFDF5" stroke="#3E2723" stroke-width="3.5"/>
+                <path d="M40 72H80L77 104H43L40 72Z" fill="#34D399" fill-opacity="0.6"/>
+                <path d="M37 32H83L81 52C68 57 52 48 39 54L37 32Z" fill="#5D4037"/>
+                <rect x="32" y="26" width="56" height="7" rx="3.5" fill="#3E2723"/>
+                <!-- Daun Pandan Kecil -->
+                <path d="M66 26C72 14 84 12 88 16C82 22 74 26 66 26Z" fill="#059669" stroke="#3E2723" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Kopi Susu</span>
+                <span class="text-xs font-semibold text-coffee-light">250 ml</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-coffee group-hover:text-caramel transition-colors">
+                Kopi Aren Pandan
+              </h3>
+              <p class="mt-2 text-xs text-coffee-light leading-relaxed">
+                Kopi susu gula aren dengan ekstrak daun pandan wangi asli yang menyegarkan suasana hati.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-coffee/5">
+            <div>
+              <span class="text-[11px] text-coffee-light block">Harga</span>
+              <span class="text-base font-extrabold text-coffee">Rp 20.000</span>
+            </div>
+            <button
+              type="button"
+              onclick="openOrderModal('Kopi Aren Pandan', 20000)"
+              data-mascot-msg="Pesan Kopi Pandan! 🌿"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+            >
+              <span>Pesan via WA</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 3: Teh Tarik Rempah -->
+        <article
+          data-category="non-kopi"
+          data-mascot-msg="Cocok buat yang gak ngopi! 🍵"
+          class="menu-card reveal-card group bg-white rounded-3xl border border-coffee/10 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <div class="relative h-52 bg-gradient-to-b from-orange-100/80 to-cream-dark flex items-center justify-center p-6 overflow-hidden">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-coffee text-cream text-[11px] font-extrabold shadow-sm">
+                Non-Kopi
+              </span>
+              <!-- Ilustrasi SVG Teh Tarik -->
+              <svg class="w-32 h-32 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 120 120" fill="none">
+                <path d="M36 36H84L77 104C76.5 107 74 109 71 109H49C46 109 43.5 107 43 104L36 36Z" fill="#D97706" fill-opacity="0.75" stroke="#3E2723" stroke-width="3.5"/>
+                <!-- Buih Teh Tarik -->
+                <path d="M35 36C35 28 45 25 52 29C57 24 66 24 71 29C78 26 85 29 85 36H35Z" fill="#FFFBEB" stroke="#3E2723" stroke-width="3"/>
+                <!-- Kayu Manis -->
+                <rect x="64" y="14" width="8" height="28" rx="3" transform="rotate(22 64 14)" fill="#78350F" stroke="#3E2723" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-orange-700">Non-Kopi</span>
+                <span class="text-xs font-semibold text-coffee-light">Dingin / Panas</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-coffee group-hover:text-caramel transition-colors">
+                Teh Tarik Rempah
+              </h3>
+              <p class="mt-2 text-xs text-coffee-light leading-relaxed">
+                Teh hitam pekat khas Nusantara yang ditarik berbuih lembut dengan sentuhan kayu manis & kapulaga.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-coffee/5">
+            <div>
+              <span class="text-[11px] text-coffee-light block">Harga</span>
+              <span class="text-base font-extrabold text-coffee">Rp 16.000</span>
+            </div>
+            <button
+              type="button"
+              onclick="openOrderModal('Teh Tarik Rempah', 16000)"
+              data-mascot-msg="Hangat & menenangkan! 🧡"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+            >
+              <span>Pesan via WA</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 4: Roti Bakar Srikaya -->
+        <article
+          data-category="non-kopi"
+          data-mascot-msg="Teman ngopi paling pas! 🍞"
+          class="menu-card reveal-card group bg-white rounded-3xl border border-coffee/10 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <div class="relative h-52 bg-gradient-to-b from-yellow-100/80 to-cream-dark flex items-center justify-center p-6 overflow-hidden">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-600 text-white text-[11px] font-extrabold shadow-sm">
+                Teman Ngopi
+              </span>
+              <!-- Ilustrasi SVG Roti Bakar -->
+              <svg class="w-32 h-32 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 120 120" fill="none">
+                <!-- Piring -->
+                <ellipse cx="60" cy="96" rx="44" ry="10" fill="#E5E7EB" stroke="#3E2723" stroke-width="3"/>
+                <!-- Roti Lapis Bawah -->
+                <rect x="26" y="64" width="68" height="24" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
+                <!-- Selai Srikaya Pandan -->
+                <path d="M26 64H94L90 70C78 73 66 67 54 71C42 74 32 69 26 70V64Z" fill="#65A30D"/>
+                <!-- Roti Lapis Atas -->
+                <path d="M24 44C24 36 32 32 60 32C88 32 96 36 96 44V62H24V44Z" fill="#F59E0B" stroke="#78350F" stroke-width="3.5"/>
+                <!-- Mentega Meleleh di Atas -->
+                <rect x="48" y="38" width="24" height="10" rx="3" fill="#FEF08A" stroke="#92400E" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Camilan</span>
+                <span class="text-xs font-semibold text-coffee-light">2 Potong</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-coffee group-hover:text-caramel transition-colors">
+                Roti Bakar Srikaya
+              </h3>
+              <p class="mt-2 text-xs text-coffee-light leading-relaxed">
+                Roti gandum tebal dipanggang renyah dengan olesan selai srikaya pandan homemade dan mentega gurih.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-coffee/5">
+            <div>
+              <span class="text-[11px] text-coffee-light block">Harga</span>
+              <span class="text-base font-extrabold text-coffee">Rp 15.000</span>
+            </div>
+            <button
+              type="button"
+              onclick="openOrderModal('Roti Bakar Srikaya', 15000)"
+              data-mascot-msg="Enak banget ini! 🤤"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+            >
+              <span>Pesan via WA</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- BRAND STORY (TENTANG KAMI)                                              -->
+  <!-- ======================================================================= -->
+  <section id="cerita-kami" class="py-20 bg-coffee text-cream relative overflow-hidden">
+    <!-- Dekorasi Latar -->
+    <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-caramel/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Ilustrasi Kedai Kecil Hangat -->
+        <div class="lg:col-span-5 reveal-card">
+          <div class="rounded-3xl bg-coffee-light/50 border border-cream/15 p-8 text-center relative">
+            <svg viewBox="0 0 240 200" class="w-full max-w-xs mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bangunan Kedai Kecil -->
+              <rect x="35" y="75" width="170" height="105" rx="8" fill="#FAF6F0"/>
+              <!-- Atap Kanopi Garis-Garis -->
+              <path d="M25 75L42 42H198L215 75H25Z" fill="#D97706"/>
+              <path d="M55 42L45 75H70L76 42H55Z" fill="#FAF6F0"/>
+              <path d="M98 42L94 75H119L121 42H98Z" fill="#FAF6F0"/>
+              <path d="M142 42L144 75H169L165 42H142Z" fill="#FAF6F0"/>
+              <!-- Pintu & Jendela Kedai -->
+              <rect x="55" y="105" width="42" height="75" rx="4" fill="#5D4037"/>
+              <circle cx="90" cy="144" r="3" fill="#FBBF24"/>
+              <rect x="115" y="105" width="68" height="45" rx="6" fill="#FDE68A" stroke="#3E2723" stroke-width="3"/>
+              <!-- Meja Bar Depan Jendela -->
+              <rect x="110" y="150" width="78" height="8" rx="3" fill="#D97706"/>
+              <!-- Papan Nama -->
+              <rect x="72" y="18" width="96" height="20" rx="6" fill="#3E2723" stroke="#FAF6F0" stroke-width="2"/>
+              <text x="120" y="31" text-anchor="middle" fill="#FAF6F0" font-size="9" font-weight="bold" font-family="sans-serif">AQUALUX COFFEE</text>
+              <!-- Tanaman Pot -->
+              <rect x="22" y="160" width="18" height="20" rx="3" fill="#B45309"/>
+              <circle cx="31" cy="152" r="10" fill="#10B981"/>
+            </svg>
+            <p class="mt-4 text-xs text-amber-200/90 font-medium italic">
+              "Berawal dari teras rumah berukuran 3x4 meter sejak 2021."
+            </p>
+          </div>
+        </div>
+
+        <!-- Narasi Brand Story -->
+        <div class="lg:col-span-7 space-y-5 reveal-card">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-caramel/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            Cerita Kami
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+            Dari Sudut Gang Kecil, Menyapa Ribuan Tetangga.
+          </h2>
+          <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+            <strong>Aqualux Coffee</strong> lahir dari keinginan sederhana: menghadirkan kopi berkualitas kafe yang bisa dinikmati siapa saja setiap hari tanpa perlu merogoh kocek dalam-dalam.
+          </p>
+          <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+            Bagi kami, secangkir kopi bukan sekadar minuman pelepas dahaga, melainkan jembatan untuk menyapa tetangga, berbagi cerita sepulang kerja, dan mendukung kesejahteraan petani kopi serta perajin gula aren lokal.
+          </p>
+
+          <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <span class="text-xl">🤝</span>
+              <div>
+                <h4 class="font-bold text-sm text-amber-300">Tumbuh Bersama Warga</h4>
+                <p class="text-xs text-cream/75 mt-1">Memberdayakan pemuda sekitar sebagai barista andalan kedai.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <span class="text-xl">♻️</span>
+              <div>
+                <h4 class="font-bold text-sm text-amber-300">Lebih Ramah Lingkungan</h4>
+                <p class="text-xs text-cream/75 mt-1">Diskon Rp 2.000 bagi tetangga yang membawa tumbler sendiri.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- TESTIMONI PELANGGAN                                                     -->
+  <!-- ======================================================================= -->
+  <section id="testimoni" class="py-20 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-caramel">Kata Tetangga</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-coffee">Cerita Hangat dari Mereka yang Sudah Mampir</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Testimoni 1 -->
+        <div
+          class="reveal-card bg-white rounded-3xl p-7 border border-coffee/10 shadow-soft flex flex-col justify-between"
+          data-mascot-msg="Makasih Kak Rina! 🥰"
+        >
+          <div>
+            <div class="flex items-center gap-1 text-caramel text-sm mb-4">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-sm text-coffee-light leading-relaxed italic">
+              "Es Kopi Susu Tetangga-nya selalu jadi penyelamat sebelum mulai kerja! Manis gula arennya pas, gak bikin enek, dan kopinya tetap berasa bold."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-coffee/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-200 text-coffee font-extrabold flex items-center justify-center text-sm">
+              RA
+            </div>
+            <div>
+              <p class="text-sm font-bold text-coffee">Rina Anggraini</p>
+              <p class="text-xs text-coffee-light">Karyawan Swasta • Pelanggan Setia</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 2 -->
+        <div
+          class="reveal-card bg-white rounded-3xl p-7 border border-coffee/10 shadow-soft flex flex-col justify-between"
+          data-mascot-msg="Ditunggu order lagi Mas Dimas! 🙌"
+        >
+          <div>
+            <div class="flex items-center gap-1 text-caramel text-sm mb-4">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-sm text-coffee-light leading-relaxed italic">
+              "Paling suka kombinasi Kopi Aren Pandan sama Roti Bakar Srikaya buat teman lembur. Baristanya ramah banget, berasa mampir ke rumah teman."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-coffee/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-200 text-coffee font-extrabold flex items-center justify-center text-sm">
+              DP
+            </div>
+            <div>
+              <p class="text-sm font-bold text-coffee">Dimas Pratama</p>
+              <p class="text-xs text-coffee-light">Desainer Lepas • Warga Blok C</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 3 -->
+        <div
+          class="reveal-card bg-white rounded-3xl p-7 border border-coffee/10 shadow-soft flex flex-col justify-between"
+          data-mascot-msg="Sehat selalu Bu Sari! 🌸"
+        >
+          <div>
+            <div class="flex items-center gap-1 text-caramel text-sm mb-4">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-sm text-coffee-light leading-relaxed italic">
+              "Saya gak kuat minum kopi, tapi Teh Tarik Rempahnya juara banget! Wangi kayu manisnya bikin rileks sore-sore. Harganya juga sangat bersahabat."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-coffee/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange-200 text-coffee font-extrabold flex items-center justify-center text-sm">
+              SW
+            </div>
+            <div>
+              <p class="text-sm font-bold text-coffee">Sari Wulandari</p>
+              <p class="text-xs text-coffee-light">Ibu Rumah Tangga • Tetangga Sebelah</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- FOOTER & LOKASI GERAI                                                   -->
+  <!-- ======================================================================= -->
+  <footer id="lokasi" class="bg-cream-dark border-t border-coffee/10 pt-16 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-coffee/10">
+        
+        <!-- Kolom Brand -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-coffee text-cream flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="font-extrabold text-xl text-coffee">Aqualux Coffee</span>
+          </div>
+          <p class="text-sm text-coffee-light leading-relaxed max-w-sm">
+            Kedai kopi lokal yang menyajikan kehangatan rasa Nusantara di setiap sudut harimu. Tersedia untuk dine-in, takeaway, dan pesan antar.
+          </p>
+          <!-- Tautan Media Sosial -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#lokasi" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white border border-coffee/10 flex items-center justify-center text-coffee hover:bg-caramel hover:text-white transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#lokasi" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-white border border-coffee/10 flex items-center justify-center text-coffee hover:bg-caramel hover:text-white transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Alamat Gerai -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-extrabold text-coffee text-base">Alamat Kedai</h4>
+          <p class="text-sm text-coffee-light leading-relaxed">
+            Kota Sukabumi<br />
+            Cikole
+          </p>
+          <a
+            href="https://maps.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-caramel-dark hover:underline"
+          >
+            <span>Buka di Google Maps</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- Kolom Jam Operasional -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-extrabold text-coffee text-base">Jam Operasional</h4>
+          <ul class="text-sm text-coffee-light space-y-1.5">
+            <li class="flex justify-between">
+              <span>Senin – Jumat</span>
+              <span class="font-bold text-coffee">07.00 – 21.00</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Sabtu – Minggu</span>
+              <span class="font-bold text-coffee">08.00 – 22.00</span>
+            </li>
+          </ul>
+          <p class="text-xs text-emerald-700 font-semibold pt-1">
+            ● Tersedia di GoFood, GrabFood & ShopeeFood
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-coffee-light gap-4">
+        <p>© 2026 Aqualux Coffee. Dibuat dengan hangat untuk pecinta kopi lokal.</p>
+        <p>UMKM Bangga Buatan Indonesia 🇮🇩</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- TOMBOL FLOATING WHATSAPP                                                -->
+  <!-- ======================================================================= -->
+  <button
+    type="button"
+    onclick="openOrderModal('Es Kopi Susu Tetangga', 18000)"
+    data-mascot-msg="Chat admin via WA! 💬"
+    aria-label="Pesan via WhatsApp"
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3.5 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all"
+  >
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span class="font-bold text-sm hidden sm:inline">Pesan via WA</span>
+  </button>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL SIMULASI PEMESANAN WHATSAPP                                       -->
+  <!-- ======================================================================= -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-coffee/60 backdrop-blur-sm">
+    <div class="bg-cream w-full max-w-md rounded-3xl p-6 sm:p-7 border border-coffee/15 shadow-2xl relative animate-fadeIn">
+      <!-- Tombol Tutup -->
+      <button
+        type="button"
+        onclick="closeOrderModal()"
+        aria-label="Tutup modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream-dark text-coffee hover:bg-coffee hover:text-cream flex items-center justify-center transition-colors font-bold"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs font-extrabold uppercase tracking-wider text-caramel">Format Pesan Otomatis</span>
+      <h3 class="text-xl font-extrabold text-coffee mt-1">Pesan ke Aqualux Coffee</h3>
+      <p class="text-xs text-coffee-light mt-1">Atur jumlah pesananmu sebelum diarahkan ke WhatsApp admin.</p>
+
+      <form id="wa-order-form" class="mt-5 space-y-4">
+        <!-- Nama Produk -->
+        <div>
+          <label class="block text-xs font-bold text-coffee mb-1">Menu Dipilih</label>
+          <input
+            type="text"
+            id="modal-product-name"
+            readonly
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-coffee/15 text-sm font-bold text-coffee"
+          />
+        </div>
+
+        <!-- Jumlah & Tingkat Gula -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modal-qty" class="block text-xs font-bold text-coffee mb-1">Jumlah</label>
+            <input
+              type="number"
+              id="modal-qty"
+              value="1"
+              min="1"
+              max="50"
+              onchange="updateModalTotal()"
+              oninput="updateModalTotal()"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-coffee/15 text-sm font-bold text-coffee focus:outline-none focus:border-caramel"
+            />
+          </div>
+          <div>
+            <label for="modal-sugar" class="block text-xs font-bold text-coffee mb-1">Takaran Manis</label>
+            <select
+              id="modal-sugar"
+              class="w-full px-3 py-2.5 rounded-xl bg-white border border-coffee/15 text-sm font-semibold text-coffee focus:outline-none focus:border-caramel"
+            >
+              <option value="Normal (Pas)">Normal (Pas)</option>
+              <option value="Less Sugar (Sedikit)">Less Sugar</option>
+              <option value="Extra Aren">Extra Aren</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Nama Pemesan -->
+        <div>
+          <label for="modal-customer" class="block text-xs font-bold text-coffee mb-1">Nama Kamu</label>
+          <input
+            type="text"
+            id="modal-customer"
+            placeholder="Contoh: Budi"
+            required
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-coffee/15 text-sm text-coffee focus:outline-none focus:border-caramel"
+          />
+        </div>
+
+        <!-- Total Estimasi -->
+        <div class="p-3.5 rounded-2xl bg-cream-dark flex items-center justify-between">
+          <span class="text-xs font-bold text-coffee-light">Estimasi Total</span>
+          <span id="modal-total-price" class="text-lg font-extrabold text-coffee">Rp 18.000</span>
+        </div>
+
+        <!-- Tombol Kirim ke WhatsApp -->
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2"
+        >
+          <span>Lanjut ke WhatsApp</span>
+          <span>→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: LOGIKA GSAP MASKOT KURSOR, ANIMASI HALAMAN & MODAL WA       -->
+  <!-- ======================================================================= -->
+  <script>
+    // Daftarkan plugin ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // -------------------------------------------------------------------------
+    // 1. ANIMASI MASUK (ENTRANCE) & SCROLL REVEAL DENGAN GSAP
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Animasi elemen Hero secara berurutan (stagger)
+      gsap.from('.hero-stagger', {
+        y: 28,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.hero-visual', {
+        scale: 0.92,
+        opacity: 0,
+        duration: 0.9,
+        delay: 0.25,
+        ease: 'back.out(1.4)'
+      });
+
+      // Animasi muncul untuk kartu-kartu saat di-scroll
+      gsap.utils.toArray('.reveal-card').forEach((card) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 88%',
+            toggleActions: 'play none none none'
+          },
+          y: 25,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power2.out'
+        });
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 2. MASKOT INTERAKTIF MENGIKUTI KURSOR MENGGUNAKAN GSAP (gsap.quickTo)
+    // -------------------------------------------------------------------------
+    const mascotEl = document.getElementById('mascot-follower');
+    const mascotBody = document.getElementById('mascot-body');
+    const mascotBubble = document.getElementById('mascot-bubble');
+    const toggleBtn = document.getElementById('toggle-mascot-btn');
+    const statusDot = document.getElementById('mascot-status-dot');
+    const statusText = document.getElementById('mascot-status-text');
+
+    let isMascotEnabled = true;
+    let hasMouseMoved = false;
+
+    // Cek apakah perangkat mendukung hover (desktop)
+    const isDesktopHover = window.matchMedia('(hover: hover) and (min-width: 769px)').matches;
+
+    if (isDesktopHover && mascotEl) {
+      // Gunakan gsap.quickTo() untuk performa 60fps & efek spring/delay yang sangat halus
+      const xTo = gsap.quickTo(mascotEl, 'x', { duration: 0.55, ease: 'power3.out' });
+      const yTo = gsap.quickTo(mascotEl, 'y', { duration: 0.55, ease: 'power3.out' });
+      const rotateTo = gsap.quickTo(mascotBody, 'rotation', { duration: 0.4, ease: 'power2.out' });
+
+      let lastX = 0;
+
+      // Deteksi pergerakan mouse
+      window.addEventListener('mousemove', (e) => {
+        if (!isMascotEnabled) return;
+
+        // Tampilkan maskot saat mouse pertama kali bergerak
+        if (!hasMouseMoved) {
+          hasMouseMoved = true;
+          mascotEl.style.opacity = '1';
+        }
+
+        // Hitung kecepatan horizontal untuk memiringkan tubuh maskot secara natural
+        const deltaX = e.clientX - lastX;
+        const tilt = gsap.utils.clamp(-18, 18, deltaX * 0.6);
+        lastX = e.clientX;
+
+        // Offset +18px agar maskot berada di samping kursor, tidak menutupi ujung klik
+        xTo(e.clientX + 18);
+        yTo(e.clientY + 18);
+        rotateTo(tilt);
+      });
+
+      // Kembalikan kemiringan maskot ke 0 saat mouse berhenti
+      let idleTimer;
+      window.addEventListener('mousemove', () => {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          rotateTo(0);
+        }, 120);
+      });
+
+      // Interaktivitas saat kursor mengarah ke elemen dengan atribut [data-mascot-msg]
+      const interactiveTargets = document.querySelectorAll('[data-mascot-msg]');
+
+      interactiveTargets.forEach((target) => {
+        target.addEventListener('mouseenter', () => {
+          if (!isMascotEnabled) return;
+
+          const customMsg = target.getAttribute('data-mascot-msg');
+          mascotBubble.textContent = customMsg;
+
+          // Maskot melompat kecil & membesar
+          gsap.to(mascotBody, {
+            scale: 1.22,
+            y: -6,
+            duration: 0.35,
+            ease: 'back.out(2.2)'
+          });
+
+          // Tampilkan bubble teks
+          gsap.to(mascotBubble, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.25,
+            ease: 'back.out(1.7)'
+          });
+        });
+
+        target.addEventListener('mouseleave', () => {
+          if (!isMascotEnabled) return;
+
+          // Kembalikan ukuran maskot ke normal
+          gsap.to(mascotBody, {
+            scale: 1,
+            y: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+
+          // Sembunyikan bubble teks
+          gsap.to(mascotBubble, {
+            opacity: 0,
+            scale: 0.75,
+            duration: 0.2,
+            ease: 'power2.in'
+          });
+        });
+      });
+
+      // Tombol Toggle untuk menyalakan / mematikan maskot di desktop
+      toggleBtn.addEventListener('click', () => {
+        isMascotEnabled = !isMascotEnabled;
+
+        if (isMascotEnabled) {
+          mascotEl.style.display = 'block';
+          mascotEl.style.opacity = '1';
+          statusDot.classList.replace('bg-stone-400', 'bg-emerald-500');
+          statusText.textContent = 'Maskot: Aktif';
+        } else {
+          mascotEl.style.opacity = '0';
+          setTimeout(() => {
+            if (!isMascotEnabled) mascotEl.style.display = 'none';
+          }, 250);
+          statusDot.classList.replace('bg-emerald-500', 'bg-stone-400');
+          statusText.textContent = 'Maskot: Nonaktif';
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. FILTER KATEGORI MENU
+    // -------------------------------------------------------------------------
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Perbarui tampilan tombol aktif
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-coffee', 'text-cream');
+          b.classList.add('bg-cream-dark', 'text-coffee');
+        });
+        btn.classList.remove('bg-cream-dark', 'text-coffee');
+        btn.classList.add('bg-coffee', 'text-cream');
+
+        const selectedFilter = btn.getAttribute('data-filter');
+
+        menuCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (selectedFilter === 'all' || category === selectedFilter) {
+            card.style.display = 'flex';
+            gsap.fromTo(card, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.3 });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 4. MODAL PEMESANAN & FORMAT PESAN WHATSAPP OTOMATIS
+    // -------------------------------------------------------------------------
+    const orderModal = document.getElementById('order-modal');
+    const productNameInput = document.getElementById('modal-product-name');
+    const qtyInput = document.getElementById('modal-qty');
+    const sugarSelect = document.getElementById('modal-sugar');
+    const customerInput = document.getElementById('modal-customer');
+    const totalPriceEl = document.getElementById('modal-total-price');
+    const waForm = document.getElementById('wa-order-form');
+
+    let currentUnitPrice = 0;
+
+    function formatRupiah(angka) {
+      return 'Rp ' + angka.toLocaleString('id-ID');
+    }
+
+    function openOrderModal(productName, unitPrice) {
+      currentUnitPrice = unitPrice;
+      productNameInput.value = productName;
+      qtyInput.value = 1;
+      updateModalTotal();
+
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+    }
+
+    function updateModalTotal() {
+      const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+      const total = currentUnitPrice * qty;
+      totalPriceEl.textContent = formatRupiah(total);
+    }
+
+    // Tutup modal jika klik area gelap di luar kotak
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    // Kirim format pesanan ke WhatsApp
+    waForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const product = productNameInput.value;
+      const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+      const sugar = sugarSelect.value;
+      const customer = customerInput.value.trim() || 'Tetangga';
+      const total = formatRupiah(currentUnitPrice * qty);
+
+      // Nomor WA UMKM (contoh nomor simulasi)
+      const phoneNumber = '6281234567890';
+
+      const message =
+        `Halo *Aqualux Coffee*! ☕\n` +
+        `Saya *${customer}* mau pesan:\n\n` +
+        `• Menu: *${product}*\n` +
+        `• Jumlah: *${qty}x*\n` +
+        `• Takaran Manis: *${sugar}*\n` +
+        `• Estimasi Total: *${total}*\n\n` +
+        `Mohon info ketersediaannya ya, terima kasih! 🙏`;
+
+      const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      closeOrderModal();
+    });
+  </script>
+</body>
+</html>
